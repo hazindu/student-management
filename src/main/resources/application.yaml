@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: student-management
+  datasource:
+    # Values come from environment variables so no secrets are stored in the repository.
+    # The text after ":" is the default used when the variable is not set.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/studentdb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update   # creates/updates the "student" table automatically
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-components: always   # shows {"components":{"db":{"status":"UP"}}}
