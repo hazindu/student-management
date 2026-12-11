@@ -2,14 +2,13 @@ spring:
   application:
     name: student-management
   datasource:
-    # Values come from environment variables so no secrets are stored in the repository.
-    # The text after ":" is the default used when the variable is not set.
+    # We read these values from environment variables, so the password is not in the code.
     url: ${DB_URL:jdbc:postgresql://localhost:5432/studentdb}
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: update   # creates/updates the "student" table automatically
+      ddl-auto: update   # creates the table if it does not exist
 
 management:
   endpoints:
@@ -18,4 +17,4 @@ management:
         include: health
   endpoint:
     health:
-      show-components: always   # shows {"components":{"db":{"status":"UP"}}}
+      show-components: always   # shows the database status too

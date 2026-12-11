@@ -7,16 +7,14 @@ import jakarta.persistence.Id;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-// @Entity: this class is mapped to a database table called "student".
 @Entity
 public class Student {
 
-    // Primary key. The database generates it automatically (1, 2, 3, ...).
+    // The database creates the id.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Validation rules: a request with a blank name or a bad email is rejected with HTTP 400.
     @NotBlank
     private String name;
 
@@ -26,7 +24,7 @@ public class Student {
 
     private String course;
 
-    // JPA needs a no-argument constructor.
+    // JPA needs this empty constructor.
     protected Student() {
     }
 
